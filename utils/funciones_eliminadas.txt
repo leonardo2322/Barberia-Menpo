@@ -1,0 +1,104 @@
+    # def mostrar_datos_de_categoria(self, categoria: list = []):
+    #     if not categoria:
+    #         print("No hay datos para mostrar")
+    #         return
+            
+    #     self.page.overlay[:] = [
+    #         control for control in self.page.overlay
+    #         if not isinstance(control, ft.FilePicker)
+    #     ]
+
+    #     # ✅ actualizar servicio y cargar datos ANTES de mostrar la tabla
+    #     self._json_service = JsonService(self.generado_js, self.head_table)
+    #     self._datatable_categorias.servicio = self._json_service
+    #     self._data_categorias = categoria
+
+    #     # ✅ cargar datos en la tabla antes de agregarla a la UI
+    #     self._datatable_categorias._load_page(
+    #         head_table="categorias",
+    #         page=1,
+    #         page_size=20
+    #     )
+
+    #     # ✅ picker independiente del diálogo
+    #     picker = ft.FilePicker()
+    #     self.page.overlay.append(picker)
+    #     self.page.update()
+
+    #     def on_result(e):
+    #         if e.files:
+    #             ruta_original = e.files[0].path
+    #             try:
+    #                 ruta_relativa = self.generado_js.copiar_imagen(ruta_original)
+    #                 campo_imagen = self.form_agregar_producto.campos.get("imagen")
+    #                 if campo_imagen:
+    #                     campo_imagen.value = ruta_relativa
+    #                     self.page.update()
+    #             except Exception as ex:
+    #                 error = ManejadorErrores.manejar(ex, "copiar_imagen")
+    #                 dlg_callback(
+    #                     self, None, self.page,
+    #                     "Error al cargar imagen",
+    #                     ft.Text(error.mensaje_usuario, color=ft.Colors.RED),
+    #                     win_height=100,
+    #                     icon=ft.Icons.ERROR
+    #                 )
+
+    #     picker.on_result = on_result
+
+    #     btn_imagen = boton(
+    #         "Seleccionar imagen",
+    #         icon=ft.Icons.IMAGE,
+    #         w=200,
+    #         onclick=lambda e: picker.pick_files(
+    #             allowed_extensions=["jpg", "png", "webp", "jpeg"]
+    #         )
+    #     )
+
+    #     self.main.controls.clear()
+    #     self.cont_catego_edicion.controls.clear()
+    #     self.cont_agregar_producto.controls.clear()
+    #     self.cont_agregar_producto.controls.extend([
+    #         self.form_agregar_producto.build(),
+    #         btn_imagen  # ✅ botón fuera del diálogo
+    #     ])
+
+    #     controles_edicion = ContainerAccion(
+    #         h=100,
+    #         botones=[
+                
+    #             boton(
+    #                 "Seleccionar Categoria",
+    #                 icon=ft.Icons.LIST,
+    #                 w=200,
+    #                 onclick=lambda e: dlg_callback(
+    #                     self, e, self.page,
+    #                     "Elegir Categoria",
+    #                     self.contenedor_form_edicion,
+    #                     win_height=490,
+    #                     icon=ft.Icons.EDIT,
+    #                     color_icon=ft.Colors.CYAN,
+    #                     action_def=lambda e: None
+    #                 )
+    #             ),
+    #             boton(
+    #                 "Ingresar Producto",
+    #                 icon=ft.Icons.ADD_CIRCLE,
+    #                 w=180,
+    #                 onclick=lambda e: dlg_callback(
+    #                     self, e, self.page,
+    #                     "Datos del nuevo producto",
+    #                     self.cont_agregar_producto,
+    #                     win_height=490,
+    #                     icon=ft.Icons.EDIT,
+    #                     color_icon=ft.Colors.CYAN,
+    #                     action_def=lambda e: self.agregar_producto(e)  # ✅ función real
+    #                 )
+    #             )
+    #         ],
+    #         page=self.page
+    #     )
+    #     self.registrar_container(controles_edicion)
+    #     self.cont_catego_edicion.controls.append(self.tabla_categorias)
+    #     self.main.controls.extend([controles_edicion.build(), self.cont_catego_edicion])
+    #     self.page.update()

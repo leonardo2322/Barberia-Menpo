@@ -1,0 +1,67 @@
+# ==========================================
+# Python & Entornos Virtuales
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Entornos virtuales
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+.env/
+
+# ==========================================
+# Variables de Entorno & Archivos Sensibles
+# ==========================================
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# ==========================================
+# Bases de Datos Locales & Logs
+# ==========================================
+*.db
+*.sqlite
+*.sqlite3
+*.log
+errores.log
+
+# ==========================================
+# Archivos de Compilación & Distribuibles (PyInstaller / Inno Setup)
+# ==========================================
+build/
+dist/
+Output/
+*.spec
+*.exe
+
+# ==========================================
+# Flet & Archivos de Caché
+# ==========================================
+.flet/
+.pytest_cache/
+.mypy_cache/
+*.cache
+
+# ==========================================
+# IDEs y Editores de Código
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.bak
+*.tmp
+*.iml
+
+# ==========================================
+# Archivos del Sistema Operativo
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
